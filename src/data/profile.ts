@@ -75,7 +75,7 @@ export const hero = {
 export type ProofCell = { value: number; decimals: 0 | 1; prefix: string; suffix: string; label: string; provenance: string };
 
 export const proof: ProofCell[] = [
-  { value: 12, decimals: 0, prefix: "", suffix: "", label: "Person unit led", provenance: "7 full-time engineers · 12 client projects in parallel" },
+  { value: 12, decimals: 0, prefix: "", suffix: "", label: "Person unit led", provenance: "7 full-time engineers, 12 client projects in parallel" },
   { value: 45, decimals: 0, prefix: "−", suffix: "%", label: "Manual release overhead", provenance: "GitHub Actions CI/CD I designed at LeapX" },
   { value: 99.9, decimals: 1, prefix: "", suffix: "%", label: "Lireons uptime", provenance: "Zero-downtime deploys on Kubernetes + AWS" },
   { value: 40, decimals: 0, prefix: "−", suffix: "%", label: "Environment setup time", provenance: "Infra bootstrapping I built for 12+ engineers at LeapX" },

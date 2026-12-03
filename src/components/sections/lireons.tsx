@@ -20,7 +20,7 @@ const rowGrid = [
  */
 export function Lireons() {
   return (
-    <div className="border-y border-border">
+    <div className="border-t border-border">
       <section
         id="lireons"
         aria-labelledby="lireons-title"

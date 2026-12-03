@@ -13,7 +13,7 @@ export function Credentials() {
 
       <Reveal as="div" className="mt-10 grid gap-10 sm:mt-14 lg:grid-cols-2 lg:gap-0" stagger={0.1}>
         {/* Certifications */}
-        <RevealItem>
+        <RevealItem className="lg:pr-8">
           <h3 className="label border-b border-border pb-3 text-muted">Certifications</h3>
           <ul role="list">
             {certifications.map((c) => (
@@ -45,7 +45,7 @@ export function Credentials() {
         </RevealItem>
 
         {/* Education */}
-        <RevealItem className="rule-draw lg:pl-8">
+        <RevealItem className="rule-draw max-lg:before:hidden lg:pl-8">
           <h3 className="label border-b border-border pb-3 text-muted">Education</h3>
           <ul role="list">
             {education.map((e) => (

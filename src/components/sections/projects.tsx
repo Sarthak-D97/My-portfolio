@@ -6,7 +6,7 @@ import { projectFootnote, projects } from "@/data/profile";
 import { dots } from "@/lib/utils";
 
 /** Shared column template for the header row and each project row at ≥lg. */
-const cols = "lg:grid-cols-[3rem_minmax(0,1fr)_minmax(13rem,17rem)_6rem_2.5rem]";
+const cols = "lg:grid-cols-[3rem_minmax(0,1fr)_minmax(13rem,17rem)_6rem_3.5rem]";
 
 export function Projects() {
   return (
@@ -15,7 +15,7 @@ export function Projects() {
 
       <div className="mt-10 sm:mt-14">
         {/* Header row (desktop only) */}
-        <div className={`label hidden gap-x-6 border-b border-border pb-3 text-muted lg:grid ${cols}`} aria-hidden="true">
+        <div className={`label -mx-6 hidden gap-x-6 border-b border-border px-6 pb-3 text-muted lg:grid ${cols}`} aria-hidden="true">
           <span>Nº</span>
           <span>Project</span>
           <span>Stack</span>

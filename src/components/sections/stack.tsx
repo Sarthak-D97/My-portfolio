@@ -23,7 +23,7 @@ export function Stack() {
 
       <Reveal as="div" className="mt-10 grid gap-8 sm:mt-14 lg:grid-cols-3 lg:gap-0" stagger={0.1}>
         {stack.map((tier, i) => (
-          <RevealItem key={tier.tier} className={cn("rule-draw", i > 0 && "lg:pl-8")}>
+          <RevealItem key={tier.tier} className={cn(i > 0 && "rule-draw max-lg:before:hidden lg:pl-8", i < stack.length - 1 && "lg:pr-8")}>
             <div className="flex items-center justify-between border-b border-border pb-3">
               <h3 className="label text-fg">{tier.tier}</h3>
               <span className="meta inline-flex items-center gap-3 text-muted">
@@ -37,7 +37,7 @@ export function Stack() {
               {tier.items.map((item, j) => (
                 <span key={item}>
                   <span className="font-medium">{item}</span>
-                  {j < tier.items.length - 1 ? <span className="font-mono text-muted"> · </span> : null}
+                  {j < tier.items.length - 1 ? <span className="font-mono text-muted">&nbsp;· </span> : null}
                 </span>
               ))}
             </p>
