@@ -56,17 +56,17 @@
 /* Lireons plate: the brand's own tokens in BOTH themes. Because @theme inline utilities
    read these variables at runtime, every bg-bg / text-fg / border-border / text-accent
    utility inside the plate re-themes on its own.
-   Contrast on #020617: fg 17.9:1, muted 8.9:1, accent 6.6:1, accent-2 6.6:1 */
+   Petrol deep from the Lireons brand kit v1.0. */
 .plate-lireons {
-  --bg: #020617;
-  --surface: #0b1220;
-  --border: #1e293b;
-  --border-strong: #334155;
-  --fg: #ecf3f1;
-  --muted: #9fb0ac;
-  --accent: #22b8bd;
-  --accent-fg: #020617;
-  --accent-2: #4fc27d;
+  --bg: #0a4851;
+  --surface: #0c525c;
+  --border: #2b6670;
+  --border-strong: #4f949d;
+  --fg: #ffffff;
+  --muted: #bcdadd;
+  --accent: #8cc0c6;
+  --accent-fg: #0f1114;
+  --accent-2: #8cc0c6;
   color-scheme: dark;
 }
 

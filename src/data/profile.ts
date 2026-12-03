@@ -15,7 +15,7 @@ export const site = {
   since: "Dec 2024",
   title: "Lead Full Stack Engineer · Founder, Lireons",
   tagline:
-    "Lead Full Stack Engineer at Physics Wallah IOI LeapX and founder of Lireons, a multi-tenant LMS. TypeScript microservices, Next.js products and AWS infrastructure as code, designed for the failure case first.",
+    "Lead Full Stack Engineer at Physics Wallah IOI LeapX and founder of Lireons, a white-label learning platform. TypeScript microservices, Next.js products and AWS infrastructure as code, designed for the failure case first.",
   url: "https://www.sarthakchauhan.in",
   location: "Bengaluru, India",
   locationShort: "Bengaluru, IN",
@@ -63,7 +63,7 @@ export const hero = {
   lines: ["I build the platform.", "I lead the team", "that ships it."],
   accentWord: "ships",
   subheadline:
-    "I'm Sarthak Chauhan, Lead Full Stack Engineer at Physics Wallah's IOI LeapX, where I run a 12-person unit (7 full-time) across 12 parallel client projects, and founder of Lireons, a multi-tenant LMS for coding bootcamps. I came to engineering through cybersecurity, so I design for the failure case first.",
+    "I'm Sarthak Chauhan, Lead Full Stack Engineer at Physics Wallah's IOI LeapX, where I run a 12-person unit (7 full-time) across 12 parallel client projects, and founder of Lireons, a white-label learning platform for coaching institutes, schools and educators. I came to engineering through cybersecurity, so I design for the failure case first.",
   primaryCta: { label: "View selected work", href: "#projects" },
   secondaryCta: { label: "Download résumé", href: site.resume },
   dossier: {
@@ -92,7 +92,7 @@ export const about = {
   ],
   title: ["Engineer first, founder second, security", "always."],
   lede:
-    "I lead a twelve-person engineering unit at Physics Wallah's IOI LeapX, where we run twelve client projects in parallel and ship TypeScript microservices, Next.js frontends and the pipelines beneath them. On the side I'm building Lireons, a multi-tenant LMS that lets bootcamps run white-label academies on their own domains.",
+    "I lead a twelve-person engineering unit at Physics Wallah's IOI LeapX, where we run twelve client projects in parallel and ship TypeScript microservices, Next.js frontends and the pipelines beneath them. On the side I'm building Lireons, a learning platform that gives coaching institutes, schools and educators an academy under their own name and domain.",
   paragraphs: [
     "Before I wrote production code I studied cybersecurity — a BCA (Hons), CompTIA Security+ and Network+, and a Top 2% rank on TryHackMe. It left me with a habit: I design for the failure case first, then for the feature.",
     "At LeapX that means CI/CD that removed 45% of manual release work, infrastructure bootstrapping (Bash, Jenkins, Ubuntu Server) that cut environment setup time by 40%, and 15+ hands-on labs so the team learns the systems they run.",
@@ -138,12 +138,12 @@ export const experience: Experience[] = [
     role: "Founder",
     company: "Lireons · lireons.com",
     href: site.lireons,
-    summary: "Architecture, backend and infrastructure for a multi-tenant LMS.",
+    summary: "Architecture, backend and infrastructure for a white-label, multi-tenant learning platform.",
     stack: "Next.js · NestJS · TypeScript · PostgreSQL · Docker · Kubernetes · Terraform · AWS",
     bullets: [
-      "White-label academies on custom domains, tenant-isolated data",
+      "White-label academies on custom domains; every record, cache key and job tagged by tenant",
       "Zero-downtime deploys, 99.9% uptime; Terraform cut infra setup time by 50%",
-      "Automated grading engine and built-in live broadcast",
+      "Coding labs in six languages judged in a sealed sandbox, server-marked tests, live classes and Razorpay checkout",
     ],
     link: { label: "Case study ↓ 04", href: "#lireons" },
   },
@@ -166,16 +166,15 @@ export const lireons = {
   runningHead: "04 / Case study — Founder",
   url: site.lireons,
   domain: "lireons.com",
-  logo: "/images/lireons-logo.png",
-  screenshot: "/projects/lireons.jpg",
-  screenshotCaptured: "Sep 2026",
-  title: ["The OS for course", "creators."],
+  logo: "/images/lireons-logo.svg",
+  screenshotCaptured: "Dec 2026",
+  title: "Your academy, your brand.",
   subtitle:
-    "An enterprise-grade, multi-tenant LMS for coding bootcamps and training institutes: white-label academies on their own domains, with a web app and native mobile apps, native developer tools, automated grading and built-in live broadcast.",
+    "A white-label learning platform for coaching institutes, schools, independent educators and companies. Each customer gets an academy under their own name: a site on their own domain, courses, live classes, coding labs, secure tests, certificates and payments, run from one admin.",
   spec: [
     { label: "Role", value: "Founder; architecture, backend, infrastructure" },
     { label: "Model", value: "Multi-tenant, white-label, custom domain per academy" },
-    { label: "Surfaces", value: "Web · native mobile apps" },
+    { label: "Surfaces", value: "Web · branded Android and iOS apps on request" },
     { label: "Stack", value: "Next.js, NestJS, TypeScript, PostgreSQL" },
     { label: "Infra", value: "Docker, Kubernetes, Terraform, AWS" },
     { label: "Delivery", value: "Zero-downtime deploys" },
@@ -191,12 +190,12 @@ export const lireons = {
     {
       n: "01",
       title: "The problem.",
-      body: "Bootcamps and institutes run on a patchwork: an LMS here, a video tool there, a grader, a domain workaround, and a plugin bill for each. Students fall through the gaps and the brand is never theirs.",
+      body: "Most academies run on a video link, a form, a group chat, a payment link and a spreadsheet. Each keeps its own copy of the learners, the teacher is the glue between them, and the brand on screen is somebody else's.",
     },
     {
       n: "02",
       title: "What I built.",
-      body: "One platform. Every academy runs isolated on its own domain with its own branding and roles, on a shared NestJS and PostgreSQL core, selling courses, mock tests and cohorts through a white-label website and native mobile apps. Native developer tooling and an automated grading engine let instructors assign real programs and get objective results back at cohort scale. Live broadcast ships inside the platform, so a class, its recording and its assignments live in one place — and academies stop paying for third-party plugins and keep the margin.",
+      body: "One platform. Every academy runs on its own domain with its own design, roles and learners, on a shared NestJS and PostgreSQL core. Every record, cache key and background job is tagged with its academy, and exam and code submissions get a second lock: row-level security in the database. Learner code runs in six languages in a sandbox with no network, judged against hidden tests. Answers are marked on the server, so the key never reaches the learner's device.",
     },
     {
       n: "03",
@@ -204,11 +203,21 @@ export const lireons = {
       body: "Containerised with Docker, orchestrated on Kubernetes, provisioned with Terraform on AWS. Infrastructure as code cut environment setup time in half; rollouts are zero-downtime and the platform has held 99.9% uptime.",
     },
   ],
+  /** Real captures of lireons.com in /public/projects/lireons, 1600×1000. The first one leads, full width. */
+  screens: [
+    { file: "home", title: "Landing page", body: "Type an academy name and see the address it opens at.", path: "/", alt: "Lireons home page: Your own online academy, with your name on it" },
+    { file: "course", title: "Course player", body: "Video, articles, PDFs, quizzes, code and live classes in one course.", path: "/products/academy", alt: "A course on an academy's own domain with video, article, PDF, quiz, code and live lessons" },
+    { file: "results", title: "Coding judge", body: "Six languages in a sealed sandbox, judged against hidden tests.", path: "/solutions/teach-code", alt: "Coding results: acceptance rate by verdict, a solving streak and an accepted Python submission" },
+    { file: "secure-test", title: "Secure tests", body: "Marked on the server with an integrity log. Webcam proctoring is in early access.", path: "/products/assessments", alt: "A timed SQL question beside an integrity log of tab switches and copy attempts" },
+    { file: "payments", title: "Payments", body: "Checkout by UPI, card, net banking or wallet into the academy's own Razorpay account.", path: "/solutions/sell", alt: "A day of course sales with a payment receipt and the mobile checkout" },
+    { file: "templates", title: "Academy designs", body: "Every design is a whole academy, in light and dark, with its own layout and type.", path: "/design", alt: "A carousel of academy website designs" },
+    { file: "week", title: "The teaching week", body: "Reminders, replays and marking run themselves around the classes.", path: "/", alt: "A weekly calendar with teaching blocks and chores handled by Lireons" },
+  ],
   systemMap: [
-    { title: "Tenant domains", note: "illustrative tenants · white-label custom domains", boxes: ["your-academy.com", "another-institute.in", "…"] },
+    { title: "Tenant domains", note: "illustrative tenants · own subdomain or own domain", boxes: ["your-academy.lireons.com", "learn.your-academy.in", "…"] },
     { title: "Edge", boxes: ["TLS · tenant resolver"] },
-    { title: "Services", boxes: ["Next.js web", "Native mobile apps", "NestJS API", "Grading engine", "Live broadcast"] },
-    { title: "Data & platform", boxes: ["PostgreSQL (tenant-isolated)", "Docker · Kubernetes · Terraform · AWS — zero-downtime rollouts"] },
+    { title: "Services", boxes: ["Next.js web", "NestJS API", "Code judge · sealed sandbox", "Live classes · Cloudflare Stream", "Video · Bunny Stream", "Payments · Razorpay"] },
+    { title: "Data & platform", boxes: ["PostgreSQL · tenant-tagged, row-level security", "Docker · Kubernetes · Terraform · AWS — zero-downtime rollouts"] },
   ],
   closing: "Founded and engineered by Sarthak Chauhan",
 } as const;
@@ -231,13 +240,13 @@ export const projects: Project[] = [
   {
     index: "01",
     name: "Lireons",
-    description: "Multi-tenant LMS: white-label academies, developer tools, automated grading, live broadcast. Full case study in 04.",
+    description: "White-label learning platform: academies on their own domains with courses, live classes, coding labs, secure tests and payments. Full case study in 04.",
     stack: "Next.js · NestJS · PostgreSQL · Kubernetes · Terraform · AWS",
     type: "Product",
     href: "#lireons",
     arrow: "↑ 04",
     external: false,
-    preview: "/projects/lireons-preview.jpg",
+    preview: "/projects/lireons/home.jpg",
   },
   {
     index: "02",

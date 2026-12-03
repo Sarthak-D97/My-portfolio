@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { Container } from "@/components/ui/container";
-import { ParallaxFigure } from "@/components/ui/parallax-figure";
 import { RunningHead } from "@/components/ui/section";
 import { ExternalLink } from "@/components/ui/external-link";
 import { Reveal, RevealItem } from "@/components/ui/reveal";
@@ -11,13 +10,13 @@ import { cn, dots } from "@/lib/utils";
 const rowGrid = [
   "sm:grid-cols-[1.4fr_1.2fr_0.4fr]", // tenant domains
   "grid-cols-1", // edge
-  "sm:grid-cols-2 lg:grid-cols-5", // services
+  "sm:grid-cols-2 lg:grid-cols-3", // services
   "sm:grid-cols-[2fr_3fr]", // data & platform
 ];
 
 /**
  * Section 04 — the founder case study. A full-bleed plate that keeps Lireons' own
- * navy/mint/teal tokens in both themes; the wrapper draws the 1px joins in the page's rule colour.
+ * petrol and mist tokens in both themes; the wrapper draws the 1px joins in the page's rule colour.
  */
 export function Lireons() {
   return (
@@ -29,10 +28,10 @@ export function Lireons() {
       >
         <Container className="relative">
           {/* Running head — same construction as every other section, plus the brand mark. */}
-          <div className="flex flex-wrap items-baseline justify-between gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-4">
             <RunningHead index="04" label="Case study — Founder" />
-            <span className="flex items-center gap-3">
-              <Image src={lireons.logo} alt="" width={28} height={28} className="size-7 object-contain" />
+            <span className="flex items-center gap-6">
+              <Image src={lireons.logo} alt="Lireons" width={930} height={381} className="h-auto w-32" />
               <ExternalLink href={lireons.url} className="meta link-ink text-fg">
                 {lireons.domain}
               </ExternalLink>
@@ -41,7 +40,7 @@ export function Lireons() {
 
           <div className="grid gap-x-6 lg:grid-cols-12">
             <h2 id="lireons-title" data-reveal="clip" className="mt-8 text-display-lg text-fg sm:mt-10 lg:col-span-9">
-              {lireons.title.join(" ")}
+              {lireons.title}
             </h2>
             <p className="mt-5 max-w-[60ch] text-lede text-muted lg:col-span-8">{lireons.subtitle}</p>
           </div>
@@ -81,31 +80,38 @@ export function Lireons() {
             </Reveal>
           </div>
 
-          {/* Real product screenshot in a 1px frame with a meta bar reading the live URL. */}
-          <Reveal className="mt-16 lg:mt-20">
-            <figure className="border border-border bg-surface">
-              <figcaption className="meta flex h-9 items-center justify-between border-b border-border px-4 text-muted">
-                <span className="text-fg">{lireons.domain}</span>
-                <span className="hidden sm:inline">Live&nbsp;· captured {lireons.screenshotCaptured}</span>
-              </figcaption>
-              <ParallaxFigure>
-                <Image
-                  src={lireons.screenshot}
-                  alt="Lireons landing page: 'Your Academy, Your Brand — Build to Scale'"
-                  width={1280}
-                  height={640}
-                  sizes="(min-width: 1320px) 1224px, calc(100vw - 40px)"
-                  className="aspect-[2/1] w-full object-cover object-center"
-                />
-              </ParallaxFigure>
-            </figure>
+          {/* Real captures of the live site; the first leads at full width. */}
+          <Reveal as="ul" className="mt-16 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:mt-20" stagger={0.08}>
+            {lireons.screens.map((shot, i) => (
+              <RevealItem as="li" key={shot.file} className={cn(i === 0 && "sm:col-span-2")}>
+                <figure>
+                  <Image
+                    src={`/projects/lireons/${shot.file}.jpg`}
+                    alt={shot.alt}
+                    width={1600}
+                    height={1000}
+                    sizes={i === 0 ? "(min-width: 1320px) 1224px, calc(100vw - 40px)" : "(min-width: 1320px) 600px, (min-width: 640px) 50vw, calc(100vw - 40px)"}
+                    className="w-full border border-border"
+                  />
+                  <figcaption className="mt-3 text-body-sm text-muted">
+                    <ExternalLink href={`${lireons.url}${shot.path}`} className="link-ink font-medium text-fg">
+                      {shot.title}
+                    </ExternalLink>
+                    <span className="mt-1 block max-w-[60ch]">{shot.body}</span>
+                  </figcaption>
+                </figure>
+              </RevealItem>
+            ))}
           </Reveal>
+          <p className="meta mt-6 text-muted">
+            Captured from {lireons.domain}, {lireons.screenshotCaptured}. Names and figures on screen are sample data.
+          </p>
 
           {/* System map — DOM-built, reflows, no illustration. */}
           <div
             className="mt-16 lg:mt-20"
             role="img"
-            aria-label="Lireons system map: illustrative tenant domains resolve at the edge to the Next.js web app, native mobile apps, NestJS API, grading engine and live-broadcast services over tenant-isolated PostgreSQL, running on Docker, Kubernetes, Terraform and AWS."
+            aria-label="Lireons system map: illustrative tenant domains resolve at the edge to the Next.js web app, NestJS API, sandboxed code judge, live classes, video and payments over tenant-tagged PostgreSQL with row-level security, running on Docker, Kubernetes, Terraform and AWS."
           >
             <p className="label text-muted">System map</p>
             <div className="mt-4">

@@ -35,7 +35,7 @@ Sections read from it; nothing is hard-coded in components.
 | Certifications, TryHackMe, courses, education | `certifications`, `tryhackme`, `courses`, `education` |
 | Contact | `contact` |
 
-Assets live in `public/`: `images/sarthak.jpg` (headshot), `images/lireons-logo.png`, `badges/*.png`, `projects/lireons.jpg` (a real 2:1 crop of the live landing page; update `lireons.screenshotCaptured` in the data file when you refresh it) and `Sarthak_Chauhan_Resume.pdf`.
+Assets live in `public/`: `images/sarthak.jpg` (headshot), `images/lireons-logo.svg` (reverse lockup from the Lireons brand kit), `badges/*.png`, `projects/lireons/*.jpg` (1600×1000 captures of the live site, listed in `lireons.screens`; update `lireons.screenshotCaptured` when you refresh them) and `Sarthak_Chauhan_Resume.pdf`.
 
 Fonts for the generated Open Graph image live in `src/assets/fonts/` (TTF, read at build time).
 
@@ -43,7 +43,7 @@ Fonts for the generated Open Graph image live in `src/assets/fonts/` (TTF, read 
 
 Tokens are defined once in `src/app/globals.css` (`:root` light, `.dark`, and `.plate-lireons` for the founder case-study plate, which keeps Lireons' own brand colours in both themes). Type is fluid via `clamp()`; the only radius on the site is the 2px button corner. Theme preference is applied by a blocking inline script before first paint and toggled from the nav.
 
-The Open Graph image (`/opengraph-image`) and favicon (`/icon`) are generated at build time from the same content file.
+The Open Graph image (`/opengraph-image`) is generated at build time from the same content file. The favicons (`src/app/icon.svg`, `favicon.ico`, `apple-icon.png`) are the petrol app icon from the Lireons brand kit.
 
 ## Deploy
 
